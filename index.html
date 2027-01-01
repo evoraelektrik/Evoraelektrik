@@ -6,187 +6,99 @@
   <meta name="theme-color" content="#0F172A" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta 
-name="apple-mobile-web-app-title" content="Evora Elektrik" />
-  <title>Evora Elektrik Tesisat | 7/24 Sipariş & Servis</title>
+  <meta name="apple-mobile-web-app-title" content="Evora Elektrik" />
+  <title>Evora Elektrik Tesisat | 7/24 Sipariş &amp; Servis</title>
   <link id="app-favicon" rel="icon" type="image/png" />
   <link id="apple-touch-icon" rel="apple-touch-icon" />
-  <script 
-src="https://tailwindcss.com"></script>
   <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background-color: #F1F5F9; -webkit-tap-highlight-color: transparent; }
-    .no-scrollbar::-webkit-scrollbar { display: none; 
-}
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; -webkit-tap-highlight-color: transparent; }
+    body { background-color: #F1F5F9; color: #0F172A; padding-bottom: 100px; }
+    a { text-decoration: none; }
+    header { background-color: #0F172A; color: #FFFFFF; position: sticky; top: 0; z-index: 30; box-shadow: 0 4px 12px rgba(0,0,0,0.18); border-bottom: 1px solid #1E293B; }
+    .container { max-width: 520px; margin: 0 auto; padding: 14px 16px; }
+    .header-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .brand-box { display: flex; align-items: center; gap: 12px; }
+    .logo-wrap { width: 48px; height: 48px; border-radius: 14px; background: #0B1736; border: 1.5px solid rgba(250, 204, 21, 0.55); overflow: hidden; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+    .logo-wrap svg { width: 100%; height: 100%; display: block; }
+    .brand-title { font-size: 16px; font-weight: 800; color: #FFFFFF; letter-spacing: -0.2px; }
+    .badges { display: flex; align-items: center; gap: 6px; margin-top: 4px; }
+    .badge-gold { background: #FACC15; color: #090D16; font-size: 10px; font-weight: 900; padding: 2px 8px; border-radius: 99px; }
+    .badge-text { font-size: 11px; color: #CBD5E1; }
+    .btn-call { background: #059669; color: #FFFFFF; font-size: 12px; font-weight: 800; padding: 9px 14px; border-radius: 12px; white-space: nowrap; box-shadow: 0 2px 6px rgba(5,150,105,0.4); }
+    .quick-links { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; padding-top: 10px; border-top: 1px solid #1E293B; text-align: center; font-size: 11px; font-weight: 600; }
+    .quick-links a { background: #1E293B; padding: 7px 6px; border-radius: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .link-wa { color: #34D399; }
+    .link-mail { color: #E2E8F0; }
+    .link-ig { color: #FDE047; }
+    .tabs-bar { background: #090E1A; border-top: 1px solid #1E293B; overflow-x: auto; }
+    .tabs-bar::-webkit-scrollbar { display: none; }
+    .tabs-inner { max-width: 520px; margin: 0 auto; padding: 8px 16px; display: flex; gap: 8px; }
+    .cat-btn { border: none; padding: 7px 14px; border-radius: 8px; font-size: 12px; font-weight: 700; white-space: nowrap; cursor: pointer; background: #1E293B; color: #CBD5E1; }
+    .cat-btn.active { background: #FACC15; color: #090D16; font-weight: 800; }
+    main { max-width: 520px; margin: 0 auto; padding: 16px; }
+    .promo-banner { background: linear-gradient(135deg, #0F172A, #1E293B); color: #FFFFFF; border-radius: 16px; padding: 14px 16px; border: 1px solid #334155; display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 16px; }
+    .promo-title { font-size: 11px; font-weight: 800; color: #FACC15; text-transform: uppercase; letter-spacing: 0.5px; }
+    .promo-desc { font-size: 12px; color: #E2E8F0; margin-top: 3px; line-height: 1.4; }
+    .promo-tag { background: rgba(250,204,21,0.15); color: #FDE047; border: 1px solid rgba(250,204,21,0.4); font-size: 11px; font-weight: 800; padding: 6px 10px; border-radius: 10px; white-space: nowrap; }
+    .product-list { display: flex; flex-direction: column; gap: 12px; }
+    .card { background: #FFFFFF; border-radius: 16px; padding: 15px; border: 1px solid #E2E8F0; box-shadow: 0 1px 3px rgba(0,0,0,0.04); }
+    .card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+    .card-title { font-size: 14px; font-weight: 800; color: #0F172A; line-height: 1.35; }
+    .card-desc { font-size: 12px; color: #64748B; margin-top: 3px; }
+    .card-price { font-size: 16px; font-weight: 900; color: #0F172A; margin-top: 8px; }
+    .quote-text { color: #D97706; font-size: 12px; font-weight: 800; }
+    .btn-add { background: #0F172A; color: #FACC15; border: none; font-size: 12px; font-weight: 800; padding: 10px 16px; border-radius: 12px; cursor: pointer; white-space: nowrap; }
+    .qty-box { display: flex; align-items: center; background: #F1F5F9; border: 1px solid #CBD5E1; border-radius: 12px; overflow: hidden; flex-shrink: 0; }
+    .qty-btn { width: 32px; height: 34px; border: none; font-size: 16px; font-weight: 900; cursor: pointer; background: transparent; color: #0F172A; }
+    .qty-btn.plus { background: #FACC15; }
+    .qty-val { padding: 0 10px; font-size: 12px; font-weight: 800; color: #0F172A; }
+    .spot-area { margin-top: 12px; padding-top: 10px; border-top: 1px solid #F1F5F9; }
+    .spot-label { font-size: 11px; font-weight: 700; color: #64748B; display: block; margin-bottom: 6px; }
+    .spot-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .spot-btn { display: flex; align-items: center; justify-content: center; gap: 5px; padding: 7px 4px; border-radius: 8px; font-size: 11px; font-weight: 800; border: 1px solid #E2E8F0; background: #F8FAFC; color: #334155; cursor: pointer; }
+    .spot-btn.active { background: #0F172A; color: #FACC15; border-color: #0F172A; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; border: 1px solid #94A3B8; flex-shrink: 0; }
+    .msg-card { background: #FFFFFF; border-radius: 16px; padding: 16px; border: 1px solid #E2E8F0; margin-top: 22px; }
+    .msg-header { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+    .msg-bar { width: 5px; height: 22px; background: #FACC15; border-radius: 4px; }
+    .msg-title { font-size: 15px; font-weight: 800; color: #0F172A; }
+    .msg-sub { font-size: 12px; color: #64748B; margin-bottom: 12px; }
+    .input-field { width: 100%; border: 1px solid #CBD5E1; border-radius: 12px; padding: 11px 14px; font-size: 13px; margin-bottom: 10px; outline: none; }
+    .input-field:focus { border-color: #0F172A; }
+    .btn-msg { width: 100%; background: #0F172A; color: #FACC15; border: none; font-size: 13px; font-weight: 800; padding: 13px; border-radius: 12px; cursor: pointer; }
+    footer { text-align: center; font-size: 12px; color: #64748B; padding: 20px 0; line-height: 1.6; }
+    footer strong { color: #1E293B; }
+    .bottom-bar { position: fixed; bottom: 0; left: 0; right: 0; background: #0F172A; color: #FFFFFF; border-top: 1px solid #1E293B; padding: 12px 16px; z-index: 40; box-shadow: 0 -4px 16px rgba(0,0,0,0.2); display: none; }
+    .bottom-bar.show { display: block; }
+    .bottom-inner { max-width: 520px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .bar-count { font-size: 11px; color: #94A3B8; }
+    .bar-count span { color: #FACC15; font-weight: 800; }
+    .bar-total { font-size: 18px; font-weight: 900; color: #FFFFFF; }
+    .btn-checkout-open { background: #FACC15; color: #090D16; border: none; font-size: 13px; font-weight: 900; padding: 12px 18px; border-radius: 12px; cursor: pointer; }
+    .modal-bg { position: fixed; inset: 0; background: rgba(9,13,22,0.75); z-index: 50; display: none; align-items: flex-end; justify-content: center; }
+    .modal-bg.show { display: flex; }
+    .modal-box { background: #FFFFFF; width: 100%; max-width: 520px; border-radius: 24px 24px 0 0; padding: 20px; max-height: 88vh; display: flex; flex-direction: column; }
+    .modal-head { display: flex; align-items: center; justify-content: space-between; padding-bottom: 12px; border-bottom: 1px solid #E2E8F0; }
+    .modal-head h3 { font-size: 17px; font-weight: 900; }
+    .btn-close { background: none; border: none; font-size: 20px; font-weight: 800; color: #64748B; cursor: pointer; padding: 4px 8px; }
+    .cart-items { padding: 12px 0; overflow-y: auto; flex: 1; display: flex; flex-direction: column; gap: 10px; }
+    .cart-row { display: flex; align-items: center; justify-content: space-between; background: #F8FAFC; padding: 11px 12px; border-radius: 12px; border: 1px solid #E2E8F0; gap: 10px; }
+    .modal-foot { border-top: 1px solid #E2E8F0; padding-top: 12px; }
+    .total-row { display: flex; align-items: center; justify-content: space-between; font-size: 15px; font-weight: 900; margin: 8px 0 12px; }
+    .total-row span:last-child { color: #047857; font-size: 18px; }
+    .btn-wa-confirm { width: 100%; background: #059669; color: #FFFFFF; border: none; font-size: 14px; font-weight: 900; padding: 14px; border-radius: 12px; cursor: pointer; }
   </style>
 </head>
-<body class="text-slate-900 pb-28">
-
-  <!-- Üst Kurumsal Başlık -->
-  <header class="bg-slate-900 text-white sticky top-0 z-30 shadow-lg border-b 
-border-slate-800">
-    <div class="max-w-lg mx-auto px-4 py-3.5">
-      <div class="flex items-center justify-between">
-        <div class="flex items-center gap-3">
-          <!-- Özel EVORA Logosu (SVG) -->
-          <div class="w-12 h-12 rounded-2xl bg-[#0B1736] border border-amber-400/50 flex items-center justify-center 
-shadow-md overflow-hidden shrink-0">
-            <svg viewBox="0 0 200 200" class="w-full h-full" xmlns="http://w3.org">
-              <defs>
-                <linearGradient id="spotBeam" x1="0%" y1="0%" x2="0%" y2="100%">
-                  <stop offset="0%" stop-color="#FDE047" 
-stop-opacity="0.45"/>
-                  <stop offset="100%" stop-color="#FDE047" stop-opacity="0"/>
-                </linearGradient>
-                <linearGradient id="boltGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#FEF08A"/>
-                  <stop 
-offset="50%" stop-color="#FACC15"/>
-                  <stop offset="100%" stop-color="#EAB308"/>
-                </linearGradient>
-              </defs>
-              <rect width="200" height="200" rx="42" fill="#0B1736"/>
-              <!-- Spot Işık Huzmesi -->
-              <polygon points="82,36 118,36 
-156,125 44,125" fill="url(#spotBeam)"/>
-              <!-- Tavan Spot Halkası -->
+<body>
+  <header>
+    <div class="container">
+      <div class="header-top">
+        <div class="brand-box">
+          <div class="logo-wrap">
+            <svg viewBox="0 0 200 200" xmlns="http://w3.org">
+              <rect width="200" height="200" rx="40" fill="#0B1736"/>
+              <polygon points="82,36 118,36 156,125 44,125" fill="#FACC15" fill-opacity="0.28"/>
               <ellipse cx="100" cy="34" rx="22" ry="7" fill="#334155" stroke="#94A3B8" stroke-width="2"/>
               <ellipse cx="100" cy="34" rx="15" ry="4.5" fill="#FEF9C3"/>
-              <!-- E Harfi -->
-              <path d="M72 62 
-H126 V76 H88 V87 H120 V100 H88 V112 H126 V126 H72 Z" fill="#FFFFFF"/>
-              <!-- Şimşek İkonu -->
-              <polygon points="108,52 84,96 101,96 91,134 122,86 104,86" fill="url(#boltGrad)" stroke="#0B1736" stroke-width="2.5" stroke-linejoin="round"/>
-              <!-- EVORA Yazısı 
--->
-              <text x="100" y="166" text-anchor="middle" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="30" letter-spacing="3">EVORA</text>
-            </svg>
-          </div>
-          <div>
-            <h1 
-class="font-bold text-base tracking-tight text-white">Evora Elektrik Tesisat</h1>
-            <div class="flex items-center gap-2 mt-0.5">
-              <span class="bg-amber-400 text-slate-950 text-[10px] font-extrabold px-2 py-0.5 rounded-full">7/24 HİZMET</span>
-              <span class="text-xs text-slate-300">5 Yıl 
-Garantili İşçilik</span>
-            </div>
-          </div>
-        </div>
-        <a href="tel:05432985165" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-3.5 py-2.5 rounded-xl flex items-center gap-1.5 shadow">
-          <span>📞 Ara</span>
-        
-</a>
-      </div>
-
-      <!-- Hızlı İletişim Barı -->
-      <div class="grid grid-cols-3 gap-2 mt-3 pt-2.5 border-t border-slate-800 text-[11px] text-center">
-        <a href="https://wa.me" target="_blank" class="bg-slate-800/90 hover:bg-slate-800 py-1.5 px-2 
-rounded-lg text-emerald-400 font-medium truncate">
-          WhatsApp Hat
-        </a>
-        <a href="mailto:elektrikevora@gmail.com" class="bg-slate-800/90 hover:bg-slate-800 py-1.5 px-2 rounded-lg text-slate-200 font-medium truncate">
-          E-Posta
-        
-</a>
-        <a href="https://instagram.com" target="_blank" class="bg-slate-800/90 hover:bg-slate-800 py-1.5 px-2 rounded-lg text-amber-300 font-medium truncate">
-          @evora_elektrik
-        </a>
-      </div>
-    </div>
-
-    <!-- Kategori Sekmeleri -->
-    <div class="bg-slate-950/60 border-t border-slate-800/80">
-      <div class="max-w-lg mx-auto px-4 py-2 flex gap-2 overflow-x-auto no-scrollbar" id="categoryTabs">
-        <button onclick="filterCategory('all')" data-cat="all" 
-class="cat-btn bg-amber-400 text-slate-950 font-bold text-xs px-3.5 py-1.5 rounded-lg whitespace-nowrap">Tümü</button>
-        <button onclick="filterCategory('aydinlatma')" data-cat="aydinlatma" class="cat-btn bg-slate-800 text-slate-300 font-semibold text-xs px-3.5 py-1.5 rounded-lg whitespace-nowrap">Aydınlatma & 
-Spot</button>
-        <button onclick="filterCategory('genel')" data-cat="genel" class="cat-btn bg-slate-800 text-slate-300 font-semibold text-xs px-3.5 py-1.5 rounded-lg whitespace-nowrap">Elektrik & Montaj</button>
-        <button onclick="filterCategory('beyazesya')" data-cat="beyazesya" 
-class="cat-btn bg-slate-800 text-slate-300 font-semibold text-xs px-3.5 py-1.5 rounded-lg whitespace-nowrap">Beyaz Eşya & Ankastre</button>
-      </div>
-    </div>
-  </header>
-
-  <!-- Ana İçerik -->
-  <main class="max-w-lg mx-auto px-4 pt-4 
-space-y-4">
-    
-    <!-- Kampanya Bilgi Bandı -->
-    <div class="bg-gradient-to-r from-slate-900 to-slate-800 text-white rounded-2xl p-3.5 shadow-sm border border-slate-700 flex items-center justify-between">
-      <div>
-        <p class="text-xs text-amber-400 font-bold 
-uppercase tracking-wider">Montaj Dahil Net Fiyatlar</p>
-        <p class="text-xs text-slate-200 mt-0.5">İstediğiniz hizmetleri ekleyin, tek tıkla WhatsApp'tan sipariş verin.</p>
-      </div>
-      <span class="bg-amber-400/20 text-amber-300 border border-amber-400/40 text-xs 
-font-extrabold px-2.5 py-1.5 rounded-xl shrink-0 ml-2">5 Yıl Garanti</span>
-    </div>
-
-    <!-- Ürün / Hizmet Listesi -->
-    <div id="productList" class="space-y-3"></div>
-
-    <!-- Doğrudan Mesaj Gönderin Kartı -->
-    <section class="bg-white rounded-2xl p-4 
-shadow-sm border border-slate-200 mt-6">
-      <div class="flex items-center gap-2 mb-2">
-        <span class="w-2 h-6 bg-amber-400 rounded-full"></span>
-        <h2 class="font-bold text-slate-900 text-base">Mesaj Gönderin / Arıza Bildirin</h2>
-      </div>
-      <p class="text-xs text-slate-500 mb-3">Listede 
-olmayan özel ölçü işleriniz veya arıza danışmanlığı için doğrudan yazabilirsiniz.</p>
-      <div class="space-y-2.5">
-        <input id="msgName" type="text" placeholder="Adınız Soyadınız" class="w-full text-sm border border-slate-300 rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-slate-900" 
-/>
-        <textarea id="msgText" rows="3" placeholder="Arıza veya talep detayını yazın (Örn: Mutfak tezgah altı özel ölçü LED teklifi istiyorum)..." class="w-full text-sm border border-slate-300 rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-slate-900"></textarea>
-        <button 
-onclick="sendDirectMessage()" class="w-full bg-slate-900 hover:bg-slate-800 text-amber-400 font-bold text-sm py-3 rounded-xl shadow transition">
-          WhatsApp ile Mesaj Gönder
-        </button>
-      </div>
-    </section>
-
-    <!-- Alt Kurumsal İletişim Kartı 
--->
-    <footer class="text-center text-xs text-slate-500 py-4 space-y-1">
-      <p class="font-bold text-slate-700">Evora Elektrik Tesisat</p>
-      <p>Tel: 0543-298-51-65 • E-posta: elektrikevora@gmail.com</p>
-      <p>Instagram: @evora_elektrik</p>
-    
-</footer>
-  </main>
-
-  <!-- Alt Sabit Sepet Çubuğu -->
-  <div id="bottomCartBar" class="fixed bottom-0 inset-x-0 bg-slate-900 text-white border-t border-slate-800 p-3.5 z-40 shadow-2xl hidden">
-    <div class="max-w-lg mx-auto flex items-center justify-between 
-gap-3">
-      <div onclick="toggleCartModal()" class="cursor-pointer">
-        <p class="text-[11px] text-slate-400"><span id="totalCount" class="text-amber-400 font-bold">0</span> Hizmet Seçildi (Detay için dokun)</p>
-        <p class="text-lg font-extrabold text-white" id="totalPrice">0 
-₺</p>
-      </div>
-      <button onclick="toggleCartModal()" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-sm px-5 py-3 rounded-xl shadow-lg">
-        Sepeti Gör & Sipariş Ver
-      </button>
-    </div>
-  
-</div>
-
-  <!-- Sepet Özet Penceresi (Modal) -->
-  <div id="cartModal" class="fixed inset-0 bg-slate-950/70 z-50 hidden flex items-end sm:items-center justify-center">
-    <div class="bg-white w-full max-w-lg rounded-t-3xl sm:rounded-3xl p-5 max-h-[90vh] flex flex-col 
-shadow-2xl">
-      <div class="flex items-center justify-between pb-3 border-b border-slate-200">
-        <h3 class="font-extrabold text-lg text-slate-900">Sipariş Sepetiniz</h3>
-        <button onclick="toggleCartModal()" class="text-slate-400 hover:text-slate-700 font-bold text-xl 
-px-2">✕</button>
-      </div>
-
-      <div id="cartItemsContainer" class="py-3 overflow-y-auto space-y-2.5 flex-1"></div>
-
-      <div class="border-t border-slate-200 pt-3 space-y-2.5">
-        <input id="custName" type="text" 
-placeholder="Adınız Soyadınız" class="w-full text-sm border border-slate-300 rounded-xl px-3.5 py-2" />
-        <input id="custAddress" type="text" placeholder="Adres / İlçe - Mahalle bilgisi" class="w-full text-sm border border-slate-300 rounded-xl px-3.5 py-2" />
-        <div class="flex items-center justify-between text-base font-extrabold text-slate-900 pt-1">
-          <span>Toplam Tutar (Montaj Dahil):</span>
+              <path d="M72 62 H126 V76 H88 V87 H120 V100 H88 V112 H126 V126 H72 Z" fill="#FFFFFF"/>
+              <polygon points="108,52 84,96 101,96 91,134 122,86 104,86" fill="#FACC15" stroke="#0B1736" stroke-width="2.5" stroke-linejoin="round"/>

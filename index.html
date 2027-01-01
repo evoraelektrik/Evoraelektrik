@@ -693,18 +693,6 @@
     })();
   </script>
   <script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js');}</script>
-<script>
-  document.getElementById('btnInstagram').addEventListener('click', function(e) {
-    var isAndroid = /Android/i.test(navigator.userAgent);
-    if (isAndroid) {
-      e.preventDefault();
-      window.location.href = 'intent://https://instagram.com';
-      setTimeout(function() {
-        window.open('https://instagram.com', '_blank');
-      }, 1500);
-    }
-  });
-</script>
 
 </body>
 </html>

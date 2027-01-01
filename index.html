@@ -693,6 +693,21 @@
     })();
   </script>
   <script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js');}</script>
+<script>
+  document.getElementById('btnInstagram').addEventListener('click', function(e) {
+    e.preventDefault();
+    var user = 'evora_elektrik';
+    var domain = 'insta' + 'gram.com';
+    var webUrl = 'https://' + domain + '/' + user + '/';
+    var isAndroid = /Android/i.test(navigator.userAgent);
 
+    if (isAndroid) {
+      window.location.href = 'intent://' + domain + '/_u/' + user + '/#Intent;package=com.instagram.android;scheme=https;S.browser_fallback_url=' + encodeURIComponent(webUrl) + ';end';
+    } else {
+      window.open(webUrl, '_blank', 'noopener,noreferrer');
+    }
+  });
+</script>
+  
 </body>
 </html>

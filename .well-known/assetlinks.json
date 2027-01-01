@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "io.github.evoraelektrik.twa",
+        "sha256_cert_fingerprints": ["6A:C6:F2:78:A1:CF:36:95:DF:A8:D0:E0:4B:DC:8E:B4:A1:E6:28:D3:0E:51:9D:ED:1A:9C:33:0F:5C:91:C0:BA"]
+      }
+    }]

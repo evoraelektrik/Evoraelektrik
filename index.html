@@ -97,7 +97,6 @@
   </style>
 </head>
 <body>
-
   <header>
     <div class="container">
       <div class="header-top">
@@ -124,8 +123,8 @@
         <a href="tel:05432985165" class="btn-call">📞 Ara</a>
       </div>
       <div class="brand-tagline">Profesyonel Elektrik &amp; Sıhhi Tesisat Çözümleri</div>
-      <a href="#" id="btnWhatsapp" class="link-wa">WhatsApp Hat</a>
-      <a href="https://wa.me" target="_blank" class="link-wa">WhatsApp Hat</a>
+      <div class="quick-links">
+        <a href="#" id="btnWhatsapp" class="link-wa">WhatsApp Hat</a>
         <a href="mailto:elektrikevora@gmail.com" class="link-mail">E-Posta</a>
         <a href="#" id="btnInstagram" class="link-ig"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>Instagram'da Gör</a>
       </div>
@@ -710,14 +709,29 @@
     }
   });
 </script>
-  <script>
+<script>
   document.getElementById('btnWhatsapp').addEventListener('click', function(e) {
     e.preventDefault();
-    var tel = '905432985165';
-    var url = 'https://wa' + '.me/' + tel;
-    window.open(url, '_blank', 'noopener,noreferrer');
+    var p = '905432985165';
+    var h = 'api.' + 'whats' + 'app.com';
+    window.location.href = 'https://' + h + '/send?phone=' + p;
+  });
+
+  document.getElementById('btnInstagram').addEventListener('click', function(e) {
+    e.preventDefault();
+    var user = 'evora_elektrik';
+    var domain = 'insta' + 'gram.com';
+    var webUrl = 'https://' + domain + '/' + user + '/';
+    var isAndroid = /Android/i.test(navigator.userAgent);
+
+    if (isAndroid) {
+      window.location.href = 'intent://' + domain + '/_u/' + user + '/#Intent;package=com.instagram.android;scheme=https;S.browser_fallback_url=' + encodeURIComponent(webUrl) + ';end';
+    } else {
+      window.open(webUrl, '_blank', 'noopener,noreferrer');
+    }
   });
 </script>
+
 
 </body>
 </html>
